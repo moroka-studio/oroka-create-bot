@@ -15,12 +15,54 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-
 
 /* Multi-page scenario workspace */
 .page-manager{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0;padding:10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.page-tabs{display:flex;gap:7px;flex:1;flex-wrap:wrap;min-width:0}.page-tab,.page-add,.map-toggle{border:1px solid var(--line);background:rgba(255,255,255,.045);padding:9px 13px;border-radius:10px;font-size:13px}.page-tab.active{background:rgba(155,124,255,.2);border-color:#9b7cff;color:#e5dcff}.page-add{border-color:rgba(102,217,232,.35);color:#9debf2}.map-toggle.active{background:rgba(102,217,232,.14);border-color:#66d9e8}.page-map{display:none;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.page-map.open{display:flex}.map-card{min-width:150px;max-width:230px;flex:1;border:1px solid var(--line);border-radius:11px;padding:11px;background:rgba(255,255,255,.035);text-align:left}.map-card strong{display:block;margin-bottom:5px}.map-card small{display:block;color:var(--muted);font-size:11px}.map-card em{display:block;color:#bdaaff;font-size:11px;font-style:normal;margin-top:7px;overflow-wrap:anywhere}.page-link-fields{display:flex;gap:6px;flex-direction:column;margin-top:10px}.page-link-fields select{width:100%;background:#080a12;border:1px solid var(--line);border-radius:9px;padding:9px;color:#fff}.page-manager-label{color:var(--muted);font-size:12px;width:100%}@media(max-width:600px){.page-manager{align-items:stretch}.page-tabs{width:100%}.page-tab{flex:1;min-width:90px}.page-add,.map-toggle{flex:1}.map-card{min-width:130px}}
+
+/* MOROKA minimal multi-page shell */
+.site-nav{display:flex;align-items:center;gap:7px;margin:0 0 34px;padding:6px;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:14px;background:rgba(14,17,28,.68);backdrop-filter:blur(18px);position:sticky;top:12px;z-index:50;box-shadow:0 10px 35px #0003}
+.site-link{border:0;background:transparent;color:#9da5b8;padding:10px 17px;border-radius:10px;font-size:13px;transition:background .25s,color .25s,transform .25s}
+.site-link:hover{color:#fff;transform:translateY(-1px)}.site-link.active{background:rgba(155,124,255,.16);color:#fff}.site-link span{color:var(--cyan);margin-left:5px}
+.site-page{min-height:58vh}.landing-hero{position:relative;overflow:hidden;padding:clamp(35px,8vw,92px) clamp(22px,6vw,72px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(115deg,rgba(155,124,255,.10),transparent 48%),linear-gradient(300deg,rgba(102,217,232,.07),transparent 45%),rgba(255,255,255,.025);box-shadow:0 28px 90px #0003}
+.landing-hero:after{content:"";position:absolute;width:340px;height:340px;right:-110px;top:-140px;border-radius:50%;background:radial-gradient(circle,#9b7cff30,transparent 68%);pointer-events:none}
+.landing-hero h1,.page-intro h1{font-size:clamp(42px,8vw,76px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.landing-hero h1 span{color:#b5a2ff}.landing-hero p,.page-intro p{max-width:560px;color:#a5adbf;font-size:16px;line-height:1.8}
+.landing-cta{margin-top:22px;padding:14px 19px}.landing-cta span,.guide-cta span{margin-left:12px}.landing-meta{display:flex;justify-content:space-between;gap:14px;margin-top:72px;padding-top:17px;border-top:1px solid var(--line);color:#788195;font-size:10px;letter-spacing:.15em}
+.landing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.feature-card{position:relative;min-height:220px;padding:24px;border:1px solid var(--line);border-radius:19px;background:rgba(255,255,255,.028);transition:border-color .3s,transform .3s,background .3s}.feature-card:hover{transform:translateY(-4px);border-color:#9b7cff66;background:rgba(155,124,255,.055)}.feature-index{position:absolute;right:20px;top:20px;color:#667086;font-size:11px;letter-spacing:.12em}.feature-icon{font-size:27px;color:#b7a5ff;margin:8px 0 24px}.feature-card h2,.guide-step h2{font-size:17px;letter-spacing:-.02em;margin:0 0 8px}.feature-card p,.guide-step p,.guide-note p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.landing-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:42px 8px 26px}.landing-bottom h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.1;margin:10px 0}.page-intro{padding:32px 0 25px}.page-intro h1{font-size:clamp(38px,7vw,64px)}
+.guide-list{border-top:1px solid var(--line)}.guide-step{display:grid;grid-template-columns:90px 1fr;gap:15px;padding:27px 10px;border-bottom:1px solid var(--line)}.guide-step>span{font-size:12px;color:#a995ff;letter-spacing:.12em;padding-top:3px}.guide-note{margin:25px 0;padding:20px 22px;border:1px solid #66d9e833;border-radius:16px;background:rgba(102,217,232,.035)}.guide-note strong{font-size:13px;color:#8fe3ed}.guide-note p{margin-top:6px}.guide-cta{margin-bottom:35px}
+[data-reveal]{opacity:0;transform:translateY(24px);filter:blur(4px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1),filter .65s ease;will-change:opacity,transform,filter}
+[data-reveal].is-visible{opacity:1;transform:translateY(0);filter:blur(0)}
+@media(prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;filter:none;transition:none}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:760px){.site-nav{width:100%;justify-content:space-between;top:7px;margin-bottom:23px}.site-link{padding:10px 12px;font-size:12px}.landing-hero{border-radius:20px;padding:35px 22px}.landing-meta{margin-top:48px;flex-direction:column}.landing-grid{grid-template-columns:1fr}.feature-card{min-height:165px}.landing-bottom{align-items:flex-start;flex-direction:column;padding:32px 4px}.guide-step{grid-template-columns:42px 1fr;padding:22px 2px}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top"><div class="brand"><div class="logo">M</div><div>MOROKA<small>CREATE BOT</small></div></div><div class="status">● Рабочее пространство</div></header>
-<section class="hero"><div class="eyebrow">КОНСТРУКТОР VK-БОТОВ</div><h1>Создавай ботов.<br>Без единой строчки кода.</h1><p>Собери сценарий общения, настрой ответы и проверь логику до подключения сообщества.</p></section>
+<nav class="site-nav" aria-label="Главная навигация">
+<button class="site-link active" data-site-page="home">Главная</button>
+<button class="site-link" data-site-page="guide">Инструкция</button>
+<button class="site-link" data-site-page="workspace">Конструктор <span>↗</span></button>
+</nav>
+<section id="homeSitePage" class="site-page">
+<section class="landing-hero" data-reveal><div class="eyebrow">MOROKA STUDIO · NO-CODE</div><h1>Создавай ботов.<br><span>Продумывай опыт.</span></h1><p>Визуальный конструктор сценариев для VK — без программирования и хаоса в блоках.</p><button class="primary landing-cta" type="button" data-open-workspace>Открыть конструктор <span>→</span></button><div class="landing-meta"><span>01 / ПРОДУКТ</span><span>ВИЗУАЛЬНАЯ ЛОГИКА · ПРОСТОЕ УПРАВЛЕНИЕ</span></div></section>
+<div class="landing-grid">
+<article class="feature-card" data-reveal><div class="feature-index">01</div><div class="feature-icon">◇</div><h2>Сценарии без кода</h2><p>Собирай логику бота из понятных блоков и соединяй их линиями.</p></article>
+<article class="feature-card" data-reveal><div class="feature-index">02</div><div class="feature-icon">▦</div><h2>Отдельные страницы</h2><p>Разделяй сценарии на части: главная, каталог, помощь и другие разделы.</p></article>
+<article class="feature-card" data-reveal><div class="feature-index">03</div><div class="feature-icon">⌁</div><h2>Понятная структура</h2><p>Используй карту страниц, чтобы видеть связи и не теряться в большом проекте.</p></article>
+</div>
+<div class="landing-bottom" data-reveal><div><div class="eyebrow">ТВОЯ ИДЕЯ — ТВОЯ ЛОГИКА</div><h2>Меньше рутины.<br>Больше возможностей.</h2></div><button class="secondary" type="button" data-open-guide>Как это работает <span>→</span></button></div>
+</section>
+<section id="guideSitePage" class="site-page hidden">
+<div class="page-intro" data-reveal><div class="eyebrow">КРАТКОЕ РУКОВОДСТВО</div><h1>Начать просто.</h1><p>Несколько шагов — и структура твоего бота готова.</p></div>
+<div class="guide-list">
+<article class="guide-step" data-reveal><span>01</span><div><h2>Создай проект</h2><p>Открой конструктор и задай название бота, приветствие и резервный ответ.</p></div></article>
+<article class="guide-step" data-reveal><span>02</span><div><h2>Раздели сценарий на страницы</h2><p>Создай отдельные страницы для разных частей бота. Например: «Главная», «Каталог», «Помощь».</p></div></article>
+<article class="guide-step" data-reveal><span>03</span><div><h2>Добавь блоки и связи</h2><p>Размести сообщения, вопросы и условия. Соединяй блоки, чтобы задать последовательность.</p></div></article>
+<article class="guide-step" data-reveal><span>04</span><div><h2>Проверь и сохрани</h2><p>Посмотри предпросмотр и сохрани проект в браузере на своём устройстве.</p></div></article>
+</div>
+<div class="guide-note" data-reveal><strong>Важно</strong><p>Сейчас MOROKA CREATE BOT — визуальный прототип. Реальное подключение и запуск ботов через VK API ещё не реализованы.</p></div>
+<button class="primary guide-cta" type="button" data-open-workspace>Перейти к созданию <span>→</span></button>
+</section>
+<section id="workspaceSitePage" class="site-page hidden">
+<section class="hero" data-reveal><div class="eyebrow">КОНСТРУКТОР VK-БОТОВ</div><h1>Создавай ботов.<br>Без единой строчки кода.</h1><p>Собери сценарий общения, настрой ответы и проверь логику до подключения сообщества.</p></section>
 <div class="layout">
 <aside class="panel side"><h3>Рабочая область</h3><nav class="nav"><button class="active" data-page="settings">⚙ Настройки бота</button><button data-page="builder">◇ Сценарий</button><button data-page="preview">▷ Предпросмотр</button></nav><div class="side-note">Версия 0.1 · Ранний прототип<br>Пока без подключения к VK.</div></aside>
 <main class="panel">
@@ -33,10 +75,20 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-
 <section id="builderPage" class="hidden"><div class="section-title">Сценарий общения</div><div class="page-manager"><div class="page-manager-label">СТРАНИЦЫ СЦЕНАРИЯ</div><div class="page-tabs" id="pageTabs"></div><button type="button" class="page-add" id="addScenarioPage">＋ Страница</button><button type="button" class="map-toggle" id="togglePageMap">Карта</button></div><div class="page-map" id="pageMap"></div><p class="hint">Добавляй блоки в нужном порядке. Это пока визуальная схема, подключение к VK появится позже.</p><div class="builder"><div class="canvas-wrap" id="canvasViewport"><div class="canvas-overlay"><div class="canvas-palette"><button data-block="message">＋ Сообщение</button><button data-block="question">＋ Вопрос</button><button data-block="condition">＋ Условие</button><button data-block="delay">＋ Задержка</button><button data-block="button">＋ Кнопка</button><button data-block="link">＋ Ссылка</button><button data-block="subscription">＋ Подписка</button><button data-block="variable">＋ Переменная</button><button data-block="pageLink">＋ Переход на страницу</button></div><div class="canvas-zoom"><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">＋</button><button type="button" id="zoomReset">Сброс</button></div></div><div class="canvas" id="canvas"><div class="canvas-empty" id="empty">Добавь блоки кнопками сверху. Перетаскивай их и соединяй прямо на поле.</div></div></div></div><div id="blockEditor" class="editor hidden"><div class="editor-head"><strong id="editorTitle">Настройки блока</strong><button id="closeEditor" type="button">Закрыть</button></div><div id="editorFields"></div><div class="editor-actions"><button class="primary" id="applyBlock" type="button">Применить</button><button class="secondary" id="deleteBlock" type="button">Удалить блок</button></div></div></section>
 <section id="previewPage" class="hidden"><div class="section-title">Предпросмотр ответа</div><p class="hint">Так будет выглядеть первое сообщение твоего бота.</p><div class="preview" id="previewText">Заполни приветственное сообщение в настройках.</div><div class="divider"></div><button class="secondary" id="refreshPreview">Обновить предпросмотр</button></section>
 </main>
-</div><div class="footer">MOROKA STUDIO · CREATE BOT · 2026</div>
+</div>
+</section><div class="footer">MOROKA STUDIO · CREATE BOT · 2026</div>
 </div>
 <script>
-const $=s=>document.querySelector(s);let mode='simple',blocks=[],selectedBlock=-1;let scenarioPages=[],activePageId='';
+const $=s=>document.querySelector(s);
+const sitePages=['home','guide','workspace'];
+function showSitePage(name){if(!sitePages.includes(name))return;sitePages.forEach(p=>$('#'+p+'SitePage').classList.toggle('hidden',p!==name));document.querySelectorAll('[data-site-page]').forEach(b=>b.classList.toggle('active',b.dataset.sitePage===name));window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='workspace')refreshReveal()}
+document.querySelectorAll('[data-site-page]').forEach(b=>b.addEventListener('click',()=>showSitePage(b.dataset.sitePage)));
+document.querySelectorAll('[data-open-workspace]').forEach(b=>b.addEventListener('click',()=>showSitePage('workspace')));
+document.querySelectorAll('[data-open-guide]').forEach(b=>b.addEventListener('click',()=>showSitePage('guide')));
+let revealObserver=null;
+function refreshReveal(){if(!('IntersectionObserver'in window)){document.querySelectorAll('[data-reveal]').forEach(el=>el.classList.add('is-visible'));return}if(revealObserver)revealObserver.disconnect();revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{entry.target.classList.toggle('is-visible',entry.isIntersecting)}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});document.querySelectorAll('.site-page:not(.hidden) [data-reveal]').forEach(el=>revealObserver.observe(el))}
+refreshReveal();
+let mode='simple',blocks=[],selectedBlock=-1;let scenarioPages=[],activePageId='';
 function makePage(name){return{id:'page-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,blocks:[]}}
 function currentPage(){return scenarioPages.find(p=>p.id===activePageId)||scenarioPages[0]}
 function renderPageTabs(){const host=$('#pageTabs');if(!host)return;host.innerHTML='';scenarioPages.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='page-tab'+(p.id===activePageId?' active':'');b.textContent=p.name;b.title='Открыть страницу '+p.name;b.onclick=()=>switchScenarioPage(p.id);host.append(b)});renderPageMap()}
