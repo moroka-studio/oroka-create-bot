@@ -234,12 +234,12 @@ document.addEventListener('input',e=>{if(e.target.closest('#settingsPage,#blockE
 document.addEventListener('change',e=>{if(e.target.closest('#settingsPage,#blockEditor,#canvas'))saveActiveProject()});
 const publishButton=$('#publishScenario');
 publishButton.addEventListener('click',async()=>{
-  const workerUrl=$('#publishWorkerUrl').value.trim().replace(/\\/+$/,'');
+  const workerUrl=$('#publishWorkerUrl').value.trim().replace(/\/+$/,'');
   const groupId=$('#publishGroupId').value.trim();
   const secret=$('#publishSecret').value;
   const status=$('#publishStatus');
-  if(!/^https:\\/\\//i.test(workerUrl)){status.textContent='Укажи полный HTTPS-адрес Cloudflare Worker.';return}
-  if(!/^\\d+$/.test(groupId)||Number(groupId)<=0){status.textContent='Укажи числовой ID сообщества VK.';return}
+  if(!/^https:\/\//i.test(workerUrl)){status.textContent='Укажи полный HTTPS-адрес Cloudflare Worker.';return}
+  if(!/^\d+$/.test(groupId)||Number(groupId)<=0){status.textContent='Укажи числовой ID сообщества VK.';return}
   if(!secret){status.textContent='Введи PUBLISH_SECRET из Cloudflare.';return}
   const oldText=publishButton.textContent;
   publishButton.disabled=true;publishButton.textContent='Публикация…';status.textContent='';
