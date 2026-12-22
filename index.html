@@ -101,6 +101,16 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{max-
 <div class="field"><label for="botName">Название бота</label><input id="botName" maxlength="40" placeholder="Например, Помощник магазина"></div>
 <div class="grid2"><div class="field"><label for="welcome">Приветственное сообщение</label><textarea id="welcome" rows="4" placeholder="Привет! Чем могу помочь?"></textarea></div><div class="field"><label for="fallback">Ответ, если команда не распознана</label><textarea id="fallback" rows="4" placeholder="Не совсем понял. Выбери вариант в меню."></textarea></div></div>
 <div class="divider"></div><div class="section-title">Режим конструктора</div><div class="tabs"><button class="tab active" data-mode="simple">Простой</button><button class="tab" data-mode="advanced">Продвинутый</button></div><p class="hint" id="modeHint">Настраивай ответы и команды через понятные поля. Блоковый редактор доступен во вкладке «Сценарий».</p>
+<div class="divider"></div>
+<div class="section-title">Публикация в VK</div>
+<p class="hint">Передай сценарий в Cloudflare Worker, чтобы подключённое сообщество могло его выполнять. Секрет публикации не сохраняется в браузере.</p>
+<div class="grid2">
+  <div class="field"><label for="publishWorkerUrl">URL Cloudflare Worker</label><input id="publishWorkerUrl" type="url" placeholder="https://moroka-create-bot.…workers.dev"></div>
+  <div class="field"><label for="publishGroupId">ID сообщества VK (число)</label><input id="publishGroupId" inputmode="numeric" placeholder="Например, 123456789"></div>
+</div>
+<div class="field"><label for="publishSecret">PUBLISH_SECRET</label><input id="publishSecret" type="password" autocomplete="off" placeholder="Вставь секрет из Cloudflare"></div>
+<button type="button" class="primary" id="publishScenario">Опубликовать сценарий</button>
+<p class="hint" id="publishStatus" role="status" aria-live="polite"></p>
 </section>
 <section id="builderPage" class="hidden"><div class="section-title">Сценарий общения</div><div class="page-manager"><div class="page-manager-label">СТРАНИЦЫ СЦЕНАРИЯ</div><div class="page-tabs" id="pageTabs"></div><button type="button" class="page-add" id="addScenarioPage">＋ Страница</button><button type="button" class="map-toggle" id="togglePageMap">Карта</button></div><div class="page-map" id="pageMap"></div><p class="hint">Добавляй блоки в нужном порядке. Это пока визуальная схема, подключение к VK появится позже.</p><div class="builder"><div class="canvas-wrap" id="canvasViewport"><div class="canvas-overlay"><div class="canvas-palette"><button data-block="message">＋ Сообщение</button><button data-block="question">＋ Вопрос</button><button data-block="condition">＋ Условие</button><button data-block="delay">＋ Задержка</button><button data-block="button">＋ Кнопка</button><button data-block="subscription">＋ Подписка</button><button data-block="variable">＋ Переменная</button><button data-block="pageLink">＋ Переход на страницу</button></div><div class="canvas-zoom"><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">＋</button><button type="button" id="zoomReset">Сброс</button></div></div><div class="canvas" id="canvas"><div class="canvas-empty" id="empty">Добавь блоки кнопками сверху. Перетаскивай их и соединяй прямо на поле.</div></div></div></div><div id="blockEditor" class="editor hidden"><div class="editor-head"><strong id="editorTitle">Настройки блока</strong><button id="closeEditor" type="button">Закрыть</button></div><div id="editorFields"></div><div class="editor-actions"><button class="primary" id="applyBlock" type="button">Применить</button><button class="secondary" id="deleteBlock" type="button">Удалить блок</button></div></div></section>
 <section id="previewPage" class="hidden"><div class="section-title">Предпросмотр ответа</div><p class="hint">Так будет выглядеть первое сообщение твоего бота.</p><div class="preview" id="previewText">Заполни приветственное сообщение в настройках.</div><div class="divider"></div><button class="secondary" id="refreshPreview">Обновить предпросмотр</button></section>
@@ -222,6 +232,37 @@ $('#saveBtn').onclick=()=>saveActiveProject(true);
 $('#botName').addEventListener('input',()=>{const title=$('#botName').value||'Новый бот';$('#projectTitle').textContent=title;saveActiveProject()});
 document.addEventListener('input',e=>{if(e.target.closest('#settingsPage,#blockEditor,#canvas'))saveActiveProject()});
 document.addEventListener('change',e=>{if(e.target.closest('#settingsPage,#blockEditor,#canvas'))saveActiveProject()});
+const publishButton=$('#publishScenario');
+publishButton.addEventListener('click',async()=>{
+  const workerUrl=$('#publishWorkerUrl').value.trim().replace(/\\/+$/,'');
+  const groupId=$('#publishGroupId').value.trim();
+  const secret=$('#publishSecret').value;
+  const status=$('#publishStatus');
+  if(!/^https:\\/\\//i.test(workerUrl)){status.textContent='Укажи полный HTTPS-адрес Cloudflare Worker.';return}
+  if(!/^\\d+$/.test(groupId)||Number(groupId)<=0){status.textContent='Укажи числовой ID сообщества VK.';return}
+  if(!secret){status.textContent='Введи PUBLISH_SECRET из Cloudflare.';return}
+  const oldText=publishButton.textContent;
+  publishButton.disabled=true;publishButton.textContent='Публикация…';status.textContent='';
+  try{
+    saveActiveProject();
+    const scenario=captureProject();
+    const response=await fetch(workerUrl+'/publish',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+secret},
+      body:JSON.stringify({groupId:Number(groupId),scenario})
+    });
+    const body=await response.text();
+    if(!response.ok)throw new Error(body||('HTTP '+response.status));
+    let result;try{result=JSON.parse(body)}catch{result=null}
+    if(!result||result.success!==true)throw new Error(body||'Worker вернул неожиданный ответ');
+    status.textContent='Сценарий опубликован для сообщества '+result.groupId+'.';
+  }catch(error){
+    status.textContent='Не удалось опубликовать: '+String(error.message||error)+'. Если ошибка связана с CORS, нужно включить CORS в Worker.';
+  }finally{
+    publishButton.disabled=false;publishButton.textContent=oldText;
+    $('#publishSecret').value='';
+  }
+});
 let legacy;try{legacy=JSON.parse(localStorage.getItem('moroka-create-bot-projects')||'null')}catch(e){legacy=null}
 if(Array.isArray(legacy)&&legacy.length){savedProjects=legacy}else{let old;try{old=JSON.parse(localStorage.getItem('moroka-create-bot-project')||'null')}catch(e){old=null}if(old){savedProjects=[{...old,id:'project-legacy',name:old.name||'Мой первый проект'}]}else{savedProjects=[]}}
 if(!savedProjects.length)savedProjects.push({id:'project-'+Date.now().toString(36),name:'Мой первый проект',welcome:'',fallback:'',mode:'simple',pages:[],activePageId:'',blocks:[]});
